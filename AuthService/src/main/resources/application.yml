@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/connectiq_auth?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+      format_sql: true
+    show-sql: true
+
+app:
+  jwt-secret: 1ff43e290a9442f23088a1385abeebae6ee356e53c48c9036d655f223a78862db432bbcf6aa85e41df83e2e7b15e1ae58314b33bbcf95a1b0674a9816924145b # Use the same secret as api-gateway
+  jwt-expiration-milliseconds: 604800000 # 7 days (for access token)
+  jwt-refresh-expiration-milliseconds: 2592000000 # 30 days (for refresh token)
+
+server:
+  port: 9090 # Changed port to 9090
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
